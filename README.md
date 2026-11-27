@@ -1,16 +1,18 @@
 # Dunlawton South Swash-Zone Monitor
 
-**An existing public beach-camera stream, converted into a management-ready status for the swash zone.**
+[![Open the dashboard: live camera, tide gauge, and swash-zone status](https://img.shields.io/badge/Open_the_dashboard-samvelasco.github.io-0b5cad?style=for-the-badge)](https://samvelasco.github.io/dunlawton-swash-monitor/)
 
-The monitor turns ordinary camera images of Dunlawton South Beach (Volusia County, Florida) into a plain-language status: **Distant, Approaching, Near, or Inundated**. It places that status next to the live camera and the NOAA tide gauge (station 8721138) on one page.
+Dashboard link: <https://samvelasco.github.io/dunlawton-swash-monitor/>
 
-**Open the dashboard:** <https://samvelasco.github.io/dunlawton-swash-monitor/>
+## Abstract
+
+Managers of beaches used by people and vehicles benefit from knowing when the swash zone is approaching the areas in use. This work converts an existing public beach-camera stream at Dunlawton South Beach, Volusia County, Florida, into a management-ready measurement of the swash zone. Each camera frame is aligned to a fixed view, labeled pixel by pixel as sea, wet sand, dry sand, sky, or object, and converted to a top-down map in meters using ground control points. The swash line and the swash limit are then traced, and their distance from the edge of the driving lane is read along three transects. The closest distance is assigned to one of four categories: Distant, Approaching, Near, or Inundated. The workflow processes about 11 images per minute (5.3 seconds per image) and was compared with NOAA tide predictions for 22 and 24 June 2025. A dashboard places the live camera, the NOAA tide gauge (station 8721138), and the current category on one page, giving managers a clear status without specialized training.
 
 ## How the system works
 
 ![Animated walkthrough of the workflow for one camera frame from 22 June 2025 at 16:09 EDT. A top-down view shows the sea in blue, three transects labeled T1, T2 and T3, the swash line in magenta, and colored bands for each management status. A list on the right steps through: 1 camera image, 2 class map, 3 swash line and limit, 4 rectified view in meters, 5 management status.](docs/workflow.gif)
 
-*One camera frame from 22 June 2025, 16:09 EDT, followed from image to status.*
+One camera frame from 22 June 2025, 16:09 EDT, followed from image to status.
 
 | Step | What happens | Original script |
 |---|---|---|
@@ -35,16 +37,16 @@ The status is based on the closest distance between the swash zone and the drivi
 
 | Tab | Contents |
 |---|---|
-| **Live** | The YouTube camera stream, the current management status, and the NOAA tide gauge. |
-| **Camera and class map** | 29 camera frames from 22 June 2025 beside the matching class maps. |
-| **Camera vs tide gauge** | The swash line at transects T1 to T3 plotted against the tide curve for 22 and 24 June 2025. |
-| **How it works** | The five workflow steps, shown one at a time. |
+| Live | The YouTube camera stream, the current management status, and the NOAA tide gauge. |
+| Camera and class map | 29 camera frames from 22 June 2025 beside the matching class maps. |
+| Camera vs tide gauge | The swash line at transects T1 to T3 plotted against the tide curve for 22 and 24 June 2025. |
+| How it works | The five workflow steps, shown one at a time. |
 
 ## Viewing the dashboard
 
-- **Online:** open the link at the top of this page.
-- **On a Windows computer:** double-click `start_dashboard.bat`. It starts a small local web server and opens <http://localhost:8000>.
-- **On any computer:** run `python -m http.server 8000` in this folder, then open <http://localhost:8000>.
+- Online: open the link at the top of this page.
+- On a Windows computer: double-click `start_dashboard.bat`. It starts a small local web server and opens <http://localhost:8000>.
+- On any computer: run `python -m http.server 8000` in this folder, then open <http://localhost:8000>.
 
 Opening `index.html` directly from the folder does not work, because the page loads its data from JSON files.
 
@@ -56,11 +58,11 @@ The camera workflow ends by writing one small file, `data/latest_status.json`. T
 {"updated": "2026-11-20T18:30:00Z", "swash_line_m": 12.4, "swash_limit_m": 9.8, "status": "Approaching"}
 ```
 
-Until a new result is published, the Live tab shows the **last analysed observation** from the study record, labeled with its date and marked as not live.
+Until a new result is published, the Live tab shows the last analysed observation from the study record, labeled with its date and marked as not live.
 
 Two helper scripts connect the workflow to the dashboard:
 
-**`tools/publish_status.py`** reads the table written by the boundary-extraction script (`water_wet_distance_meters.xlsx`) and writes `data/latest_status.json`.
+`tools/publish_status.py` reads the table written by the boundary-extraction script (`water_wet_distance_meters.xlsx`) and writes `data/latest_status.json`.
 
 ```
 python tools/publish_status.py --input "C:/path/to/water_wet_distance_meters.xlsx"
@@ -72,7 +74,7 @@ python tools/publish_status.py --input table.xlsx --push
 - `--push` commits and pushes the file so the website updates.
 - `--flip` reverses the sign if the table measures positive toward land.
 
-**`tools/watch_pipeline.py`** watches a folder of saved camera frames and runs steps 1 to 5 on the newest frame automatically.
+`tools/watch_pipeline.py` watches a folder of saved camera frames and runs steps 1 to 5 on the newest frame automatically.
 
 ```
 pip install tensorflow opencv-python numpy pandas openpyxl matplotlib
@@ -88,8 +90,8 @@ Before results are used in publications, compare the output with known frames, s
 
 ## Data sources
 
-- **Camera:** Dunlawton South Beach Cam, YouTube live stream (video ID `3hwTkO_5KXo`).
-- **Tides:** [NOAA Tides & Currents station 8721138](https://tidesandcurrents.noaa.gov/stationhome.html?id=8721138), read by the browser from the NOAA CO-OPS API. This station provides high and low tide predictions, and the page interpolates between them.
+- Camera: Dunlawton South Beach Cam, YouTube live stream (video ID `3hwTkO_5KXo`).
+- Tides: [NOAA Tides & Currents station 8721138](https://tidesandcurrents.noaa.gov/stationhome.html?id=8721138), read by the browser from the NOAA CO-OPS API. This station provides high and low tide predictions, and the page interpolates between them.
 
 If the stream owner turns off embedding, the page shows a link to the stream instead.
 
@@ -107,11 +109,7 @@ If the stream owner turns off embedding, the page shows a link to the stream ins
 
 ## Publishing with GitHub Pages
 
-1. Open the repository **Settings**, then **Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
+1. Open the repository Settings, then Pages.
+2. Under Build and deployment, choose Deploy from a branch.
 3. Select the `main` branch and the `/ (root)` folder, then save.
 4. After a minute or two the site is available at `https://<username>.github.io/<repository>/`.
-
-## Author
-
-Sam Velasco
