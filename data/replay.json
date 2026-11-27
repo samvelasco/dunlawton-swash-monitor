@@ -1,0 +1,541 @@
+{
+ "readings": [
+  {
+   "date": "2025-06-22",
+   "time": "08:21",
+   "transects": [
+    23.9,
+    23.6,
+    18.3
+   ],
+   "closest_m": 18.3,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "08:51",
+   "transects": [
+    26.2,
+    21.2,
+    17.5
+   ],
+   "closest_m": 17.5,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "09:21",
+   "transects": [
+    26.8,
+    27.3,
+    21.2
+   ],
+   "closest_m": 21.2,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "12:57",
+   "transects": [
+    32.4,
+    31.7,
+    32.5
+   ],
+   "closest_m": 31.7,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "13:27",
+   "transects": [
+    33.0,
+    35.0,
+    30.0
+   ],
+   "closest_m": 30.0,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "13:57",
+   "transects": [
+    31.7,
+    31.1,
+    29.1
+   ],
+   "closest_m": 29.1,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "14:27",
+   "transects": [
+    33.0,
+    28.5,
+    21.2
+   ],
+   "closest_m": 21.2,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "14:57",
+   "transects": [
+    31.7,
+    27.9,
+    19.7
+   ],
+   "closest_m": 19.7,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "15:27",
+   "transects": [
+    27.4,
+    23.6,
+    15.4
+   ],
+   "closest_m": 15.4,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "15:57",
+   "transects": [
+    22.2,
+    18.9,
+    14.0
+   ],
+   "closest_m": 14.0,
+   "status": "Approaching"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:09",
+   "transects": [
+    21.0,
+    20.0,
+    12.6
+   ],
+   "closest_m": 12.6,
+   "status": "Approaching"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:15",
+   "transects": [
+    18.8,
+    17.7,
+    11.2
+   ],
+   "closest_m": 11.2,
+   "status": "Approaching"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:21",
+   "transects": [
+    19.9,
+    16.0,
+    9.9
+   ],
+   "closest_m": 9.9,
+   "status": "Approaching"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:27",
+   "transects": [
+    18.8,
+    16.6,
+    9.9
+   ],
+   "closest_m": 9.9,
+   "status": "Approaching"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:33",
+   "transects": [
+    3.2,
+    3.7,
+    8.5
+   ],
+   "closest_m": 3.2,
+   "status": "Near"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:39",
+   "transects": [
+    -10.4,
+    -6.9,
+    -6.0
+   ],
+   "closest_m": -10.4,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:45",
+   "transects": [
+    -9.7,
+    -8.7,
+    -7.1
+   ],
+   "closest_m": -9.7,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:51",
+   "transects": [
+    -10.4,
+    -9.6,
+    -9.2
+   ],
+   "closest_m": -10.4,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "16:57",
+   "transects": [
+    -11.8,
+    -9.6,
+    -9.7
+   ],
+   "closest_m": -11.8,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "17:09",
+   "transects": [
+    -13.2,
+    -12.3,
+    -12.3
+   ],
+   "closest_m": -13.2,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "17:27",
+   "transects": [
+    -13.6,
+    -12.3,
+    -11.3
+   ],
+   "closest_m": -13.6,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "17:57",
+   "transects": [
+    -14.6,
+    -14.0,
+    -12.3
+   ],
+   "closest_m": -14.6,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "18:27",
+   "transects": [
+    -14.6,
+    -12.3,
+    -10.8
+   ],
+   "closest_m": -14.6,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-22",
+   "time": "18:57",
+   "transects": [
+    -13.2,
+    -12.3,
+    -12.3
+   ],
+   "closest_m": -13.2,
+   "status": "Inundated"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "08:02",
+   "transects": [
+    15.6,
+    13.5,
+    14.2
+   ],
+   "closest_m": 13.5,
+   "status": "Approaching"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "08:32",
+   "transects": [
+    19.3,
+    16.3,
+    16.7
+   ],
+   "closest_m": 16.3,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "09:02",
+   "transects": [
+    21.2,
+    19.3,
+    19.2
+   ],
+   "closest_m": 19.2,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "09:32",
+   "transects": [
+    25.1,
+    23.4,
+    24.4
+   ],
+   "closest_m": 23.4,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "10:02",
+   "transects": [
+    27.2,
+    25.5,
+    26.5
+   ],
+   "closest_m": 25.5,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "10:32",
+   "transects": [
+    28.2,
+    27.6,
+    28.6
+   ],
+   "closest_m": 27.6,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "11:02",
+   "transects": [
+    29.3,
+    29.8,
+    31.4
+   ],
+   "closest_m": 29.3,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "11:32",
+   "transects": [
+    31.4,
+    32.0,
+    32.9
+   ],
+   "closest_m": 31.4,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "12:02",
+   "transects": [
+    null,
+    34.2,
+    36.6
+   ],
+   "closest_m": 34.2,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "12:32",
+   "transects": [
+    null,
+    35.9,
+    32.9
+   ],
+   "closest_m": 32.9,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "13:02",
+   "transects": [
+    null,
+    35.4,
+    35.1
+   ],
+   "closest_m": 35.1,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "13:32",
+   "transects": [
+    null,
+    34.2,
+    36.6
+   ],
+   "closest_m": 34.2,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "14:02",
+   "transects": [
+    null,
+    34.8,
+    35.1
+   ],
+   "closest_m": 34.8,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "14:32",
+   "transects": [
+    null,
+    35.9,
+    33.6
+   ],
+   "closest_m": 33.6,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "15:02",
+   "transects": [
+    null,
+    33.7,
+    32.9
+   ],
+   "closest_m": 32.9,
+   "status": "Distant"
+  },
+  {
+   "date": "2025-06-24",
+   "time": "15:32",
+   "transects": [
+    31.4,
+    34.8,
+    33.6
+   ],
+   "closest_m": 31.4,
+   "status": "Distant"
+  }
+ ],
+ "tide_hilo": [
+  {
+   "t": "2025-06-21 05:11",
+   "h": 0.804,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-21 11:47",
+   "h": -0.109,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-21 18:11",
+   "h": 0.884,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-22 00:22",
+   "h": 0.053,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-22 06:13",
+   "h": 0.824,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-22 12:44",
+   "h": -0.143,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-22 19:11",
+   "h": 0.92,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-23 01:19",
+   "h": 0.035,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-23 07:14",
+   "h": 0.851,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-23 13:41",
+   "h": -0.168,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-23 20:09",
+   "h": 0.95,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-24 02:15",
+   "h": 0.016,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-24 08:12",
+   "h": 0.878,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-24 14:36",
+   "h": -0.18,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-24 21:03",
+   "h": 0.968,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-25 03:08",
+   "h": 0.001,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-25 09:07",
+   "h": 0.896,
+   "type": "H"
+  },
+  {
+   "t": "2025-06-25 15:29",
+   "h": -0.177,
+   "type": "L"
+  },
+  {
+   "t": "2025-06-25 21:54",
+   "h": 0.973,
+   "type": "H"
+  }
+ ]
+}

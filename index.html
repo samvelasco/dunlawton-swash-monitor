@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunlawton South swash-zone monitoring dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Dunlawton South swash-zone monitoring</h1>
+  <p class="sub">Beach camera, NOAA tide gauge (station 8721138) and camera-based management status</p>
+
+  <nav id="nav">
+    <button data-tab="live" class="on" type="button">Live</button>
+    <button data-tab="frames" type="button">Camera and class map</button>
+    <button data-tab="cvt" type="button">Camera vs tide gauge</button>
+    <button data-tab="how" type="button">How it works</button>
+  </nav>
+
+  <!-- LIVE -->
+  <section id="tab-live" class="tab on">
+    <div class="two">
+      <div>
+        <h2>Camera (live)</h2>
+        <div class="video">
+          <iframe title="Dunlawton South beach camera livestream"
+            src="https://www.youtube.com/embed/3hwTkO_5KXo?autoplay=1&mute=1&rel=0"
+            allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="note">If the video does not load, <a href="https://www.youtube.com/live/3hwTkO_5KXo" target="_blank" rel="noopener">open the stream on YouTube</a>.</p>
+      </div>
+      <div>
+        <p class="label">Management status <span class="pill" id="live-pill">No result</span></p>
+        <div class="bar big" id="live-bar">No result yet</div>
+        <div class="stats">
+          <div class="k">Local time (EDT)</div><div class="k">Swash distance to lane edge</div>
+          <div class="v" id="live-time">–</div><div class="v" id="live-dist">–</div>
+        </div>
+        <p class="label" style="margin-top:14px">Thresholds</p>
+        <div class="thr" id="live-thr"></div>
+        <p class="note" id="live-note">The status comes from the camera workflow and is read from <code>data/latest_status.json</code>. Until a result is published, use the other tabs to replay 22 June 2025.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:34px">
+      <h2>Tide gauge <span class="pill" id="tide-pill">Loading</span></h2>
+      <div class="two even">
+        <div>
+          <div class="bar gray" id="tide-state">–</div>
+          <div class="tide-vals"><span id="tide-time" class="tm"></span><span id="tide-now">–</span></div>
+        </div>
+        <div class="note" id="tide-next" style="margin:0;align-self:center;font-size:15px;color:#111"></div>
+      </div>
+      <svg id="tide-chart" role="img" aria-label="Tide height over time"></svg>
+      <p class="note" id="tide-note">NOAA CO-OPS station 8721138, metres above MLLW, local time. <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8721138" target="_blank" rel="noopener">Station page</a></p>
+    </div>
+  </section>
+
+  <!-- FRAMES -->
+  <section id="tab-frames" class="tab">
+    <h2>Dunlawton Beach: camera, class map and management status</h2>
+    <p class="label">6/22/2025</p>
+    <div class="two">
+      <div class="stack">
+        <img id="fr-cam" alt="Camera image">
+        <img id="fr-cls" alt="Class map">
+        <div class="legend">
+          <span><i style="background:#5bc8f8"></i>Sky</span><span><i style="background:#0a6ab0"></i>Sea</span>
+          <span><i style="background:#e0643a"></i>Wet sand</span><span><i style="background:#fdd96a"></i>Dry sand</span>
+          <span><i style="background:#383838"></i>Beach objects</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Management status</p>
+        <div class="bar big" id="fr-bar">–</div>
+        <div class="stats">
+          <div class="k">Local time (EDT)</div><div class="k">Swash distance to lane edge</div>
+          <div class="v" id="fr-time">–</div><div class="v" id="fr-dist">–</div>
+        </div>
+        <p class="label" style="margin-top:14px">Thresholds</p>
+        <div class="thr" id="fr-thr"></div>
+        <div class="controls">
+          <button id="fr-play" type="button">Play</button>
+          <input id="fr-slider" type="range" min="0" max="0" value="0" aria-label="Image time">
+        </div>
+        <p class="note">One image every 12 minutes is shown here. The workflow processes every 6 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMERA VS TIDE -->
+  <section id="tab-cvt" class="tab">
+    <h2>Camera versus tide gauge</h2>
+    <p class="label" id="cvt-date">6/22/2025</p>
+    <div class="controls" style="margin:0 0 18px">
+      <select id="cvt-day" aria-label="Day"><option value="2025-06-22">22 June 2025</option><option value="2025-06-24">24 June 2025</option></select>
+      <button id="cvt-play" type="button">Play</button>
+      <input id="cvt-slider" type="range" min="0" max="0" value="0" aria-label="Image time">
+    </div>
+    <div class="two split">
+      <div>
+        <h2>Camera: swash line and status</h2>
+        <div class="bar" id="cvt-bar" style="margin-bottom:14px">–</div>
+        <svg id="cvt-plan" role="img" aria-label="Top-down view of the swash line"></svg>
+      </div>
+      <div>
+        <h2>Tide gauge alone</h2>
+        <div class="bar gray" id="cvt-tstate" style="margin-bottom:14px">–</div>
+        <div class="tide-vals"><span><b id="cvt-time">–</b> <span class="tm">EDT</span></span><b id="cvt-h">–</b></div>
+        <svg id="cvt-tide" role="img" aria-label="Predicted tide with status times"></svg>
+        <p class="note" id="cvt-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="tab-how" class="tab">
+    <h2>How the system works</h2>
+    <p class="label">One camera frame from 6/22/2025, 16:09 EDT</p>
+    <div class="two" style="grid-template-columns:1.6fr 1fr;gap:40px">
+      <div>
+        <div class="stage" id="how-stage"></div>
+        <p class="note" id="how-cap" style="font-size:15px;color:#111;margin-top:18px"></p>
+      </div>
+      <div class="steps" id="how-steps"></div>
+    </div>
+    <p class="note" style="margin-top:22px">The steps advance on their own; select one to stop and look closer.</p>
+  </section>
+
+  <footer>Research display. Status values come from the camera workflow described in the associated manuscript and are not an official safety product. Tide data: NOAA Tides &amp; Currents.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

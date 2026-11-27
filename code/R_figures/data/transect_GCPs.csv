@@ -1,0 +1,10 @@
+transect,gcp,cross_shore_m,along_shore_m
+T1,sea,-22.43,2.07
+T1,lane,0.00,0.00
+T1,wall,27.35,-2.53
+T2,sea,-21.90,22.80
+T2,lane,0.00,22.80
+T2,wall,28.10,22.80
+T3,sea,-21.59,42.88
+T3,lane,0.00,43.50
+T3,wall,26.39,44.25
