@@ -1,82 +1,117 @@
-# Dunlawton South swash-zone monitoring
+# Dunlawton South Swash-Zone Monitor
 
-Dashboard and code for swash-zone monitoring at Dunlawton South Beach (Volusia County, Florida): a live beach camera, the NOAA tide gauge (station 8721138), and the four management statuses (Distant, Approaching, Near, Inundated).
+**An existing public beach-camera stream, converted into a management-ready status for the swash zone.**
 
-**Interface:** https://samvelasco.github.io/dunlawton-swash-monitor/ (GitHub Pages; Settings > Pages > Deploy from branch > `main` / root)
+The monitor turns ordinary camera images of Dunlawton South Beach (Volusia County, Florida) into a plain-language status: **Distant, Approaching, Near, or Inundated**. It places that status next to the live camera and the NOAA tide gauge (station 8721138) on one page.
 
-## Repository layout
-| Path | Contents |
+**Open the dashboard:** <https://samvelasco.github.io/dunlawton-swash-monitor/>
+
+## How the system works
+
+![Animated walkthrough of the workflow for one camera frame from 22 June 2025 at 16:09 EDT. A top-down view shows the sea in blue, three transects labeled T1, T2 and T3, the swash line in magenta, and colored bands for each management status. A list on the right steps through: 1 camera image, 2 class map, 3 swash line and limit, 4 rectified view in meters, 5 management status.](docs/workflow.gif)
+
+*One camera frame from 22 June 2025, 16:09 EDT, followed from image to status.*
+
+| Step | What happens | Original script |
+|---|---|---|
+| 1. Camera image | A frame is taken from the stream and aligned to a fixed reference view. | `code/python/Resize_Crop_Iamges.py` |
+| 2. Class map | Every pixel is labeled as sea, wet sand, dry sand, sky, or object. | `code/python/Segmentation_Prediction_Beach_5_categories.py` |
+| 3. Swash line and limit | The water edge (swash line) and the upper wet-sand edge (swash limit) are traced. | `code/python/extract_lines_make_excel_overlay_V3.py` |
+| 4. Rectified view in meters | The image is converted to a top-down map, so pixels become meters. | `code/python/Beach_Perspective_Correction.py` |
+| 5. Management status | The distance from the driving-lane edge is read at three transects (T1 to T3) and converted to a status. | `tools/publish_status.py` |
+
+## Management statuses
+
+The status is based on the closest distance between the swash zone and the driving-lane edge, measured seaward.
+
+| Status | Distance from the lane edge | Meaning |
+|---|---|---|
+| Distant | More than 14 m | The swash zone is far from the driving lane. |
+| Approaching | 7 to 14 m | The swash zone is getting closer. |
+| Near | 0 to 7 m | The swash zone is close to the driving lane. |
+| Inundated | 0 m or less | The swash line and swash limit have reached or passed the lane edge. |
+
+## What the dashboard shows
+
+| Tab | Contents |
 |---|---|
-| `index.html`, `style.css`, `app.js`, `assets/`, `data/` | The dashboard (static site, no build step) |
-| `tools/` | Helpers that write `data/latest_status.json` for the Live tab |
-| `code/python/` | Original workflow scripts: training, segmentation, alignment, perspective correction, boundary extraction |
-| `code/R_figures/` | Original R scripts and data for the manuscript figures |
-| `start_dashboard.bat` | Windows helper that serves the dashboard locally at http://localhost:8000 |
+| **Live** | The YouTube camera stream, the current management status, and the NOAA tide gauge. |
+| **Camera and class map** | 29 camera frames from 22 June 2025 beside the matching class maps. |
+| **Camera vs tide gauge** | The swash line at transects T1 to T3 plotted against the tide curve for 22 and 24 June 2025. |
+| **How it works** | The five workflow steps, shown one at a time. |
 
-## Status of the live pipeline (please read)
-- The dashboard itself, the replay of 22 and 24 June 2025, the camera/class-map frames and the NOAA tide gauge are complete.
-- The **Live status** tab shows "No result yet" until `data/latest_status.json` is written. Writing it requires the trained segmentation model from the manuscript workflow (`beach_segmentation_model_...`), which is not in this repository.
-- `tools/watch_pipeline.py` chains your original scripts (alignment, classification, rectification, V3 boundary tracing) to produce that file automatically. It has **not** been validated end to end against the manuscript readings (`code/R_figures/data/swash_readings.csv`), and its image-to-world calibration (the 12 GCP pixel positions) assumes the aligned 1152 x 720 frame. Check it against known frames before relying on its output.
-- Local view: run `start_dashboard.bat` (or `python -m http.server 8000` in this folder). Opening `index.html` directly will not work, because the page fetches JSON files.
+## Viewing the dashboard
 
----
+- **Online:** open the link at the top of this page.
+- **On a Windows computer:** double-click `start_dashboard.bat`. It starts a small local web server and opens <http://localhost:8000>.
+- **On any computer:** run `python -m http.server 8000` in this folder, then open <http://localhost:8000>.
 
-## Dashboard details
+Opening `index.html` directly from the folder does not work, because the page loads its data from JSON files.
 
-Static site (HTML, CSS, JavaScript; no build step) for GitHub Pages.
+## Live updates
 
-- **Beach camera:** YouTube live embed (video ID `3hwTkO_5KXo`, set in `index.html`).
-- **Tide gauge:** NOAA CO-OPS station 8721138, fetched in the visitor's browser (predictions; observed water level when the station provides it).
-- **Management status:** Distant (> 14 m), Approaching (7 to 14 m), Near (0 to 7 m), Inundated (at or past the lane edge).
+The camera workflow ends by writing one small file, `data/latest_status.json`. The Live tab reads it every minute and shows the status, the distance, and the time. Results older than 30 minutes are marked as older.
 
-## Tabs
-1. **Live:** YouTube stream, the latest status from `data/latest_status.json`, and the NOAA tide gauge.
-2. **Camera and class map:** 29 camera and class map frames from 22 June 2025 (`assets/frames/`, listed in `data/frames.json`).
-3. **Camera vs tide gauge:** top-down swash line at transects T1 to T3 against the tide curve, for 22 and 24 June 2025 (`data/replay.json`).
-4. **How it works:** the five workflow steps for the 16:09 frame (`assets/step*.jpg`).
-
-The page does not run the segmentation model; your Python workflow must write `data/latest_status.json` (format below).
-
-## Publish on GitHub Pages
-1. Create a repository and upload the contents of this folder (keep `index.html` at the top level).
-2. Settings > Pages > Build and deployment > Deploy from a branch > `main` / `(root)`.
-3. The site appears at `https://<user>.github.io/<repo>/`.
-
-## Feeding live status
-Write this file at the end of each workflow run and push it (or publish it with a scheduled GitHub Action):
 ```json
 {"updated": "2026-11-20T18:30:00Z", "swash_line_m": 12.4, "swash_limit_m": 9.8, "status": "Approaching"}
 ```
-`status` is computed from the closest of the two distances: > 14 Distant, > 7 Approaching, > 0 Near, otherwise Inundated. Results older than 30 minutes are shown as stale.
 
-## Notes
-- If the YouTube owner disables embedding, the page shows a link to the stream instead.
-- Replay tide curves are interpolated from the high/low predictions in `data/replay.json`.
+Until a new result is published, the Live tab shows the **last analysed observation** from the study record, labeled with its date and marked as not live.
 
-## Updating the Live status from the camera workflow
-`tools/publish_status.py` reads the table written by `extract_lines_make_excel_overlay_V3.py` (`water_wet_distance_meters.xlsx`), takes the closest point of the swash line and swash limit to the lane edge, and writes `data/latest_status.json`.
+Two helper scripts connect the workflow to the dashboard:
+
+**`tools/publish_status.py`** reads the table written by the boundary-extraction script (`water_wet_distance_meters.xlsx`) and writes `data/latest_status.json`.
 
 ```
 python tools/publish_status.py --input "C:/path/to/water_wet_distance_meters.xlsx"
-python tools/publish_status.py --input table.xlsx --image-time "2026-11-23 11:10"   # time of the camera image (EDT/EST)
-python tools/publish_status.py --input table.xlsx --push                            # also commit and push for GitHub Pages
+python tools/publish_status.py --input table.xlsx --image-time "2026-11-23 11:10"
+python tools/publish_status.py --input table.xlsx --push
 ```
-Distances must be metres seaward of the lane edge. If your table is positive landward, add `--flip`. The Live tab marks results older than 30 minutes.
 
-## Automatic updates from a folder of frames
-`tools/watch_pipeline.py` watches a folder of camera frames. For the newest frame it aligns it to the reference view, classifies every pixel with your model, rectifies the class map to metres, traces the swash line and swash limit with the functions from your `extract_lines_make_excel_overlay_V3.py`, and writes `data/latest_status.json`.
+- `--image-time` sets the time of the camera image (Eastern time).
+- `--push` commits and pushes the file so the website updates.
+- `--flip` reverses the sign if the table measures positive toward land.
+
+**`tools/watch_pipeline.py`** watches a folder of saved camera frames and runs steps 1 to 5 on the newest frame automatically.
 
 ```
 pip install tensorflow opencv-python numpy pandas openpyxl matplotlib
 python tools/watch_pipeline.py --frames-dir C:/frames --model C:/models/beach_segmentation_model.h5 ^
-    --v3-script C:/.../python/extract_lines_make_excel_overlay_V3.py --reference C:/.../Imagen_1.png --debug-dir C:/debug
+    --v3-script code/python/extract_lines_make_excel_overlay_V3.py --reference C:/path/to/Imagen_1.png --debug-dir C:/debug
 ```
-- `--file <frame>` processes one frame and exits (use this first to check the result).
-- `--debug-dir` saves the class map and rectified image for each frame so you can look at them.
-- `--push` commits and pushes the status file after each frame (GitHub Pages).
-- `--input-scale` is the number the pixel values are divided by before the model (255, as in your scripts).
-- `--flip` reverses the sign if your V3 distances are positive toward land.
-- The patch size K is read from the model, so it does not have to match the script's `KERNEL_SIZE`.
 
-Status uses the closest point of the swash line and swash limit anywhere along the traced profile (up to 1200 points), not only at transects T1 to T3.
-Getting frames: this script does not download from YouTube. Save frames into the folder with your usual capture method.
+- `--file <frame>` processes a single frame and exits.
+- `--debug-dir` saves the class map and rectified image for each frame, for visual checks.
+- `--push` publishes the result after each frame.
+
+Before results are used in publications, compare the output with known frames, such as the readings in `code/R_figures/data/swash_readings.csv`.
+
+## Data sources
+
+- **Camera:** Dunlawton South Beach Cam, YouTube live stream (video ID `3hwTkO_5KXo`).
+- **Tides:** [NOAA Tides & Currents station 8721138](https://tidesandcurrents.noaa.gov/stationhome.html?id=8721138), read by the browser from the NOAA CO-OPS API. This station provides high and low tide predictions, and the page interpolates between them.
+
+If the stream owner turns off embedding, the page shows a link to the stream instead.
+
+## Repository contents
+
+| Path | Contents |
+|---|---|
+| `index.html`, `style.css`, `app.js` | The dashboard. It is a static site with no build step. |
+| `assets/`, `data/` | Images, class-map frames, and the JSON files that feed the dashboard. |
+| `tools/` | Helper scripts that write the live status file. |
+| `code/python/` | Original workflow scripts: training, segmentation, alignment, perspective correction, boundary extraction. |
+| `code/R_figures/` | Original R scripts and data for the manuscript figures. |
+| `docs/workflow.gif` | The animated workflow shown above. |
+| `start_dashboard.bat` | Windows shortcut for viewing the dashboard locally. |
+
+## Publishing with GitHub Pages
+
+1. Open the repository **Settings**, then **Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select the `main` branch and the `/ (root)` folder, then save.
+4. After a minute or two the site is available at `https://<username>.github.io/<repository>/`.
+
+## Author
+
+Sam Velasco
