@@ -228,10 +228,24 @@ async function loadLiveStatus() {
     $("live-dist").textContent = isFinite(d) ? fmtM(d) : "–";
     $("live-thr").innerHTML = thrHTML(j.status);
   } catch (_) {
-    pill.textContent = "No result"; pill.className = "pill warn";
-    setBar($("live-bar"), null, "No result yet");
-    $("live-time").textContent = "–"; $("live-dist").textContent = "–";
-    $("live-thr").innerHTML = thrHTML(null);
+    // No live result published: show the most recent analysed observation from the published record, clearly labelled.
+    try {
+      const rp = await getJSON("data/replay.json");
+      const last = rp.readings[rp.readings.length - 1];
+      const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const [y, mo, dd] = last.date.split("-");
+      pill.textContent = "Last analysed observation, not live"; pill.className = "pill warn";
+      setBar($("live-bar"), last.status);
+      $("live-time").textContent = dd + " " + mon[+mo - 1] + " " + y + ", " + last.time;
+      $("live-dist").textContent = fmtM(last.closest_m);
+      $("live-thr").innerHTML = thrHTML(last.status);
+      $("live-note").innerHTML = "No live result has been published. This is the last analysed observation from the study record (" + dd + " " + mon[+mo - 1] + " " + y + ", " + last.time + " EDT). A live result appears here when <code>data/latest_status.json</code> is written by the camera workflow.";
+    } catch (_e) {
+      pill.textContent = "No result"; pill.className = "pill warn";
+      setBar($("live-bar"), null, "No result yet");
+      $("live-time").textContent = "–"; $("live-dist").textContent = "–";
+      $("live-thr").innerHTML = thrHTML(null);
+    }
   }
 }
 
