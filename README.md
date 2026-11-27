@@ -1,6 +1,6 @@
-# Dunlawton South Swash-Zone Monitor
+# Dunlawton South Swash Zone Monitor
 
-[![Open the dashboard: live camera, tide gauge, and swash-zone status](https://img.shields.io/badge/Open_the_dashboard-samvelasco.github.io-0b5cad?style=for-the-badge)](https://samvelasco.github.io/dunlawton-swash-monitor/)
+[![Open the dashboard: live camera, tide gauge, and swash zone status](https://img.shields.io/badge/Open_the_dashboard-samvelasco.github.io-0b5cad?style=for-the-badge)](https://samvelasco.github.io/dunlawton-swash-monitor/)
 
 Dashboard link: <https://samvelasco.github.io/dunlawton-swash-monitor/>
 
